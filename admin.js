@@ -22,11 +22,32 @@ const state = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+    initPageTransitions();
     bindAuthEvents();
     bindDashboardEvents();
     bindModalEvents();
     checkAuthSession();
 });
+
+window.addEventListener('pageshow', () => {
+    document.body.classList.remove('page-exiting');
+});
+
+function initPageTransitions() {
+    document.querySelectorAll('a.page-transition-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || link.target === '_blank') return;
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+            e.preventDefault();
+            document.body.classList.add('page-exiting');
+            setTimeout(() => {
+                window.location.href = href;
+            }, 220);
+        });
+    });
+}
 
 /* ==========================================================================
    Authentication
@@ -415,6 +436,19 @@ function renderTable() {
 
     emptyState.style.display = 'none';
 
+    const columnLabels = [
+        'Sl. No.',
+        'Registration ID',
+        'Full Name',
+        'Age',
+        'Status',
+        'Class / Profession',
+        'Unit',
+        'Phone Number',
+        'Parent Name',
+        'Registration Date'
+    ];
+
     filtered.forEach((reg, idx) => {
         const tr = document.createElement('tr');
 
@@ -433,6 +467,7 @@ function renderTable() {
 
         cells.forEach((val, cellIdx) => {
             const td = document.createElement('td');
+            td.setAttribute('data-label', columnLabels[cellIdx]);
             if (cellIdx === 1) {
                 const badge = document.createElement('span');
                 badge.className = 'reg-id-pill';
@@ -451,6 +486,7 @@ function renderTable() {
 
         const actionTd = document.createElement('td');
         actionTd.className = 'actions-cell';
+        actionTd.setAttribute('data-label', 'Actions');
 
         const viewBtn = document.createElement('button');
         viewBtn.type = 'button';

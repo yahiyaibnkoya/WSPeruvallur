@@ -66,6 +66,35 @@ body {
     line-height: 1.65;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    animation: pageFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.page-exiting {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 a {
@@ -302,9 +331,9 @@ img {
    ========================================================================== */
 .hero-section {
     position: relative;
-    min-height: 92vh;
-    padding-top: 112px;
-    padding-bottom: 60px;
+    min-height: 76vh;
+    padding-top: 108px;
+    padding-bottom: 56px;
     display: flex;
     align-items: center;
     background-color: var(--bg-white);
@@ -350,14 +379,11 @@ img {
 }
 
 .hero-container {
-    max-width: 1200px;
+    max-width: 840px;
     margin: 0 auto;
     padding: 0 24px;
     width: 100%;
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 56px;
-    align-items: center;
+    display: block;
     position: relative;
     z-index: 2;
 }
@@ -1260,7 +1286,7 @@ a.value:hover {
 .site-footer {
     background-color: var(--bg-page);
     border-top: 1px solid var(--border-light);
-    padding: 32px 24px;
+    padding: 24px;
 }
 
 .footer-container {
@@ -1270,58 +1296,44 @@ a.value:hover {
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 12px 20px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 }
 
 .footer-brand p {
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 700;
     color: var(--text-dark);
+    white-space: nowrap;
 }
 
 .footer-location {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 500;
     color: var(--text-muted);
+    white-space: nowrap;
 }
 
-.footer-contact-bar {
+.footer-links-bar {
     display: flex;
     align-items: center;
-    gap: 16px;
-    font-size: 0.9rem;
-    color: var(--text-dark);
+    gap: 12px;
 }
 
-.footer-phones a:hover {
+.footer-admin-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.footer-admin-link:hover {
     color: var(--primary-red);
-}
-
-.footer-phones .sep {
-    margin: 0 6px;
-    color: var(--border-gray);
-}
-
-.footer-whatsapp-link {
-    width: 40px;
-    height: 40px;
-    background-color: var(--whatsapp-green);
-    color: var(--text-white);
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
-}
-
-.footer-whatsapp-link:hover {
-    background-color: var(--whatsapp-green-dark);
-    transform: scale(1.1);
-}
-
-.whatsapp-footer-icon {
-    width: 21px;
-    height: 21px;
 }
 
 /* ==========================================================================
@@ -1424,16 +1436,95 @@ a.value:hover {
 }
 
 @media (max-width: 768px) {
+    .header-container {
+        padding: 10px 16px;
+    }
+
+    .site-header.scrolled .header-container {
+        padding: 8px 16px;
+    }
+
+    .logo-area {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .logo-img {
+        height: 34px;
+    }
+
+    .logo-fallback {
+        width: 34px;
+        height: 34px;
+        font-size: 0.9rem;
+    }
+
+    .logo-title {
+        font-size: 0.84rem;
+        letter-spacing: 0.4px;
+        white-space: nowrap;
+    }
+
     .section-container {
-        padding: 64px 20px;
+        padding: 48px 16px;
+    }
+
+    .section-header {
+        margin-bottom: 28px;
+    }
+
+    .section-subtitle {
+        font-size: 0.68rem;
+        padding: 5px 12px;
+        margin-bottom: 10px;
+        white-space: nowrap;
     }
 
     .section-title {
-        font-size: 1.9rem;
+        font-size: 1.5rem;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding-top: 84px;
+        padding-bottom: 40px;
+    }
+
+    .hero-container {
+        padding: 0 16px;
+    }
+
+    .hero-pill {
+        font-size: 0.68rem;
+        padding: 6px 12px;
+        margin-bottom: 14px;
+        white-space: nowrap;
+    }
+
+    .hero-title {
+        font-size: 1.85rem;
+        margin-bottom: 14px;
+    }
+
+    .hero-description {
+        font-size: 0.92rem;
+        margin-bottom: 22px;
+    }
+
+    .hero-actions {
+        gap: 10px;
+    }
+
+    .hero-actions .btn {
+        padding: 11px 18px;
+        font-size: 0.84rem;
+        white-space: nowrap;
     }
 
     .menu-toggle {
         display: block;
+        padding: 6px;
+        flex-shrink: 0;
     }
 
     .main-navigation {
@@ -1444,7 +1535,7 @@ a.value:hover {
         background-color: var(--bg-white);
         border-bottom: 1px solid var(--border-light);
         box-shadow: var(--shadow-md);
-        padding: 18px 24px;
+        padding: 14px 16px;
         opacity: 0;
         visibility: hidden;
         transform: translateY(-8px);
@@ -1460,30 +1551,96 @@ a.value:hover {
     .nav-menu {
         flex-direction: column;
         align-items: stretch;
-        gap: 8px;
+        gap: 6px;
     }
 
     .nav-link {
         text-align: center;
+        padding: 8px 12px;
+        font-size: 0.86rem;
     }
 
     .wings-grid {
         grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .wing-card {
+        padding: 24px 18px;
     }
 
     .wing-card-cre {
         grid-column: span 1;
     }
 
+    .contact-info-card {
+        padding: 22px 18px;
+    }
+
+    .contact-info-card h3 {
+        font-size: 1.35rem;
+    }
+
+    .office-location {
+        font-size: 0.84rem;
+        margin-bottom: 20px;
+    }
+
+    .contact-list {
+        gap: 16px;
+    }
+
+    .item-text .value {
+        font-size: 0.94rem;
+    }
+
+    .site-footer {
+        padding: 18px 14px 74px;
+    }
+
     .footer-container {
         flex-direction: column;
         text-align: center;
+        gap: 6px;
+    }
+
+    .footer-brand p {
+        font-size: 0.74rem;
+    }
+
+    .footer-location {
+        font-size: 0.7rem;
+    }
+
+    .footer-admin-link {
+        font-size: 0.74rem;
+    }
+
+    .floating-widget-container {
+        bottom: 12px;
+        right: 12px;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .floating-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .floating-svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .whatsapp-tooltip {
+        display: none;
     }
 }
 
 @media (max-width: 520px) {
     .hero-title {
-        font-size: 2.25rem;
+        font-size: 1.68rem;
     }
 
     .units-list-grid {
@@ -1496,40 +1653,46 @@ a.value:hover {
 
     .gallery-grid {
         grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .gallery-item-card {
+        min-height: 220px;
+        padding: 22px 18px;
     }
 
     .about-story-card,
     .units-showcase-card,
     .contact-info-card,
     .contact-form-card {
-        padding: 26px;
+        padding: 20px 16px;
     }
 }
 
 /* ==========================================================================
-   Homepage Halava 3.0 Featured CTA & Subtle Footer Admin Link
+   Homepage Halava 3.0 Featured CTA
    ========================================================================== */
 .halava-home-banner {
-    margin-top: 26px;
+    margin-top: 22px;
     background: linear-gradient(135deg, #FFF1F2 0%, #FFFFFF 100%);
     border: 1.5px solid var(--primary-red-border);
     border-radius: var(--radius-md);
-    padding: 18px 20px;
+    padding: 16px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
     box-shadow: var(--shadow-sm);
 }
 
 .halava-home-left {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
 }
 
 .halava-home-logo {
-    width: 112px;
+    width: 96px;
     height: auto;
     object-fit: contain;
     flex-shrink: 0;
@@ -1538,63 +1701,60 @@ a.value:hover {
 .halava-home-info {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
 }
 
 .halava-home-tag {
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     color: var(--primary-red);
 }
 
 .halava-home-title {
-    font-size: 1.02rem;
+    font-size: 0.96rem;
     font-weight: 800;
     color: var(--text-dark);
 }
 
 .halava-home-sub {
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     font-weight: 600;
     color: var(--text-muted);
 }
 
 .halava-home-btn {
     padding: 12px 20px;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     white-space: nowrap;
     flex-shrink: 0;
-}
-
-.footer-admin-link {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    padding-left: 12px;
-    border-left: 1px solid var(--border-gray);
-}
-
-.footer-admin-link:hover {
-    color: var(--primary-red);
 }
 
 @media (max-width: 640px) {
     .halava-home-banner {
         flex-direction: column;
         align-items: stretch;
-        text-align: left;
+        padding: 14px;
+        gap: 12px;
     }
 
     .halava-home-left {
         flex-direction: column;
         align-items: flex-start;
-        gap: 10px;
+        gap: 8px;
     }
 
     .halava-home-logo {
-        width: 120px;
+        width: 90px;
+    }
+
+    .halava-home-title {
+        font-size: 0.88rem;
+    }
+
+    .halava-home-sub {
+        font-size: 0.72rem;
     }
 
     .halava-home-btn {

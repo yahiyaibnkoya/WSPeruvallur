@@ -1,15 +1,67 @@
 /**
  * Peruvallur Zone | Wisdom Students - Interactive Script
- * Features: Mobile navigation, sticky header & scroll spy, stat count-up,
- * program gallery filters, and WhatsApp inquiry submission.
+ * Features: Smooth page transitions, scroll-reveal animations, mobile navbar,
+ * sticky header & scroll spy, program gallery filters, and WhatsApp inquiry.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    initPageTransitions();
+    initScrollReveal();
     initMobileMenu();
     initStickyHeader();
-    initStatsCounter();
     initGalleryFilters();
 });
+
+window.addEventListener('pageshow', () => {
+    document.body.classList.remove('page-exiting');
+});
+
+/**
+ * Smooth exit transition before redirecting to /halava3.0 or /admin
+ */
+function initPageTransitions() {
+    document.querySelectorAll('a.page-transition-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || link.target === '_blank') return;
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+            e.preventDefault();
+            document.body.classList.add('page-exiting');
+            setTimeout(() => {
+                window.location.href = href;
+            }, 220);
+        });
+    });
+}
+
+/**
+ * Smooth Scroll-Reveal Animations
+ */
+function initScrollReveal() {
+    const targets = document.querySelectorAll(
+        '.about-story-card, .units-showcase-card, .wing-card, .gallery-item-card, .contact-info-card, .contact-form-card'
+    );
+    if (!targets.length) return;
+
+    if (!('IntersectionObserver' in window)) return;
+
+    targets.forEach((el) => el.classList.add('reveal-on-scroll'));
+
+    const observer = new IntersectionObserver(
+        (entries, obs) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-revealed');
+                    obs.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+}
 
 /**
  * Mobile Navigation Menu Toggle
@@ -80,54 +132,6 @@ function initStickyHeader() {
 }
 
 /**
- * Stats Counter Animation
- */
-function initStatsCounter() {
-    const stats = document.querySelectorAll('.stat-number');
-    const duration = 1200;
-
-    const animateValue = (element) => {
-        const target = parseInt(element.getAttribute('data-target'), 10);
-        if (Number.isNaN(target)) return;
-
-        const startTime = performance.now();
-
-        const step = (now) => {
-            const progress = Math.min((now - startTime) / duration, 1);
-            const eased = progress * (2 - progress);
-            element.textContent = String(Math.floor(eased * target));
-
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            } else {
-                element.textContent = String(target);
-            }
-        };
-
-        requestAnimationFrame(step);
-    };
-
-    if (!('IntersectionObserver' in window)) {
-        stats.forEach(animateValue);
-        return;
-    }
-
-    const observer = new IntersectionObserver(
-        (entries, obs) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    animateValue(entry.target);
-                    obs.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.4 }
-    );
-
-    stats.forEach((stat) => observer.observe(stat));
-}
-
-/**
  * Program Gallery Category Filter
  */
 function initGalleryFilters() {
@@ -190,5 +194,5 @@ function handleInquirySubmit(event) {
 
     setTimeout(() => {
         window.open(whatsAppUrl, '_blank', 'noopener,noreferrer');
-    }, 1000);
+    }, 800);
 }

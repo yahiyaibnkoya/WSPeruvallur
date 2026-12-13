@@ -15,7 +15,7 @@
     <!-- Header & Navigation -->
     <header class="site-header" id="site-header">
         <div class="header-container">
-            <a href="/" class="logo-area">
+            <a href="/" class="logo-area page-transition-link">
                 <img src="WS Logo.png.png" alt="Wisdom Students Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <span class="logo-fallback" style="display:none;" aria-hidden="true">WS</span>
                 <div class="logo-text">
@@ -25,7 +25,7 @@
 
             <nav class="main-navigation" id="main-navigation" aria-label="Primary Navigation">
                 <ul class="nav-menu">
-                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/" class="nav-link page-transition-link">Home</a></li>
                     <li><a href="#details" class="nav-link">Details</a></li>
                     <li><a href="#countdown-section" class="nav-link">Countdown</a></li>
                     <li><a href="#register" class="nav-link active">Register</a></li>
@@ -70,13 +70,9 @@
                     </p>
 
                     <div class="halava-cta-group">
-                        <a href="#register" class="btn btn-primary">
+                        <a href="#register" class="btn btn-primary btn-register-long">
                             Register Now
                             <svg viewBox="0 0 24 24" class="btn-icon"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
-                        </a>
-                        <a href="https://maps.app.goo.gl/NCEM7csmMeJnu4S86" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                            <svg viewBox="0 0 24 24" class="btn-icon-left"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            Open Venue in Google Maps
                         </a>
                     </div>
                 </div>
@@ -123,19 +119,13 @@
                         </div>
                     </div>
 
-                    <!-- Add to Calendar Actions -->
+                    <!-- Add to Calendar Action -->
                     <div class="calendar-actions-box">
                         <span class="calendar-heading">Add to Calendar</span>
-                        <div class="calendar-btn-row">
-                            <a id="googleCalendarBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-cal btn-cal-google">
-                                <svg viewBox="0 0 24 24" class="cal-icon"><path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
-                                Google Calendar
-                            </a>
-                            <button type="button" id="downloadIcsBtn" class="btn-cal btn-cal-ics">
-                                <svg viewBox="0 0 24 24" class="cal-icon"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                                Download .ICS
-                            </button>
-                        </div>
+                        <a id="googleCalendarBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-cal btn-cal-google btn-cal-full">
+                            <svg viewBox="0 0 24 24" class="cal-icon"><path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+                            Add to Google Calendar
+                        </a>
                     </div>
                 </div>
             </div>
@@ -147,7 +137,7 @@
                 <div class="countdown-card">
                     <div class="countdown-header">
                         <span class="section-subtitle">Countdown to Halava 3.0</span>
-                        <h2 class="countdown-title">27 December 2026 • 09:00 AM IST</h2>
+                        <h2 class="countdown-title">27 Dec 2026 • 09:00 AM IST</h2>
                     </div>
 
                     <div id="countdownGrid" class="countdown-grid" aria-live="polite">
@@ -183,13 +173,13 @@
                     <span class="section-subtitle">Member Registration</span>
                     <h2 class="section-title">Register for Halava 3.0</h2>
                     <div class="title-bar"></div>
-                    <p class="reg-subtitle-note">Exclusively for Wisdom Students Peruvallur Zone members. Fields marked with <span class="req-star">*</span> are mandatory.</p>
+                    <p class="reg-subtitle-note">Exclusively for Wisdom Students Peruvallur Zone members. Fields marked <span class="req-star">*</span> are required.</p>
                 </div>
 
                 <!-- Status Loading / Closed Banner -->
                 <div id="registrationStatusLoading" class="reg-notice-card">
                     <span class="spinner-inline" aria-hidden="true"></span>
-                    <span>Checking registration availability...</span>
+                    <span>Checking registration status...</span>
                 </div>
 
                 <div id="registrationClosedCard" class="reg-closed-card" style="display:none;" role="status">
@@ -197,7 +187,7 @@
                         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
                     </div>
                     <h3>Registrations are currently closed.</h3>
-                    <p>Registration for Halava 3.0 has been closed by the Zonal Committee. For enquiries, please contact <strong>9644889944</strong> or <strong>7356918192</strong>.</p>
+                    <p>Registration for Halava 3.0 has been closed by the Zonal Committee.</p>
                 </div>
 
                 <!-- Public Registration Form -->
@@ -227,8 +217,8 @@
                             <!-- 2. Age -->
                             <div class="form-group">
                                 <label for="age">Age <span class="req-star">*</span></label>
-                                <input type="text" id="age" name="age" inputmode="numeric" pattern="[0-9]*" required maxlength="2" placeholder="Enter age (numbers only)">
-                                <span class="field-error" id="err-age"></span>
+                                <input type="text" id="age" name="age" inputmode="numeric" pattern="[0-9]*" required maxlength="2" placeholder="Enter your age">
+                                <span class="field-error" id="err-age" aria-live="polite"></span>
                             </div>
 
                             <!-- 3. Current Status -->
@@ -247,8 +237,8 @@
                                 <span class="field-error" id="err-status"></span>
                             </div>
 
-                            <!-- Conditional: Studying -> Class -->
-                            <div class="form-group" id="classGroup" style="display:none;">
+                            <!-- Conditional: Studying -> Class (Smoothly animated) -->
+                            <div class="form-group conditional-field" id="classGroup" aria-hidden="true">
                                 <label for="studentClass">Class <span class="req-star">*</span></label>
                                 <select id="studentClass" name="studentClass">
                                     <option value="">Select Class</option>
@@ -263,17 +253,17 @@
                                 <span class="field-error" id="err-studentClass"></span>
                             </div>
 
-                            <!-- Conditional: Class == Other -->
-                            <div class="form-group" id="otherClassGroup" style="display:none;">
+                            <!-- Conditional: Class == Other (Smoothly animated) -->
+                            <div class="form-group conditional-field" id="otherClassGroup" aria-hidden="true">
                                 <label for="otherClass">Specify Class / Course <span class="req-star">*</span></label>
                                 <input type="text" id="otherClass" name="otherClass" maxlength="100" placeholder="Enter your class or course">
                                 <span class="field-error" id="err-otherClass"></span>
                             </div>
 
-                            <!-- Conditional: Working -> Profession -->
-                            <div class="form-group form-group-full" id="professionGroup" style="display:none;">
+                            <!-- Conditional: Working -> Profession (Smoothly animated) -->
+                            <div class="form-group form-group-full conditional-field" id="professionGroup" aria-hidden="true">
                                 <label for="profession">Profession <span class="req-star">*</span></label>
-                                <input type="text" id="profession" name="profession" maxlength="100" placeholder="Enter your profession / occupation">
+                                <input type="text" id="profession" name="profession" maxlength="100" placeholder="Enter your profession">
                                 <span class="field-error" id="err-profession"></span>
                             </div>
 
@@ -294,7 +284,7 @@
                             <!-- 5. Phone Number -->
                             <div class="form-group">
                                 <label for="phoneNumber">Phone Number <span class="req-star">*</span></label>
-                                <input type="tel" id="phoneNumber" name="phoneNumber" required maxlength="25" placeholder="e.g. 9644889944 or +971..." autocomplete="tel">
+                                <input type="tel" id="phoneNumber" name="phoneNumber" required maxlength="25" placeholder="e.g. 9876543210" autocomplete="tel">
                                 <span class="field-error" id="err-phoneNumber"></span>
                             </div>
 
@@ -319,26 +309,15 @@
         </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Footer (Clean & Simple) -->
     <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-brand">
-                <p>&copy; 2026 Wisdom Students, Peruvallur Zone. All Rights Reserved.</p>
-                <span class="footer-location">Peruvallur Zone, Malappuram West, Kerala, India</span>
+                <p class="footer-copy">&copy; 2026 Wisdom Students, Peruvallur Zone</p>
+                <span class="footer-location">Malappuram West, Kerala, India</span>
             </div>
-            <div class="footer-contact-bar">
-                <span class="footer-phones">
-                    Contact:
-                    <a href="tel:9644889944"><strong>9644889944</strong></a>
-                    <span class="sep">|</span>
-                    <a href="tel:7356918192"><strong>7356918192</strong></a>
-                </span>
-                <a href="https://wa.me/919644889944" target="_blank" rel="noopener noreferrer" class="footer-whatsapp-link" aria-label="Chat on WhatsApp">
-                    <svg viewBox="0 0 24 24" class="whatsapp-footer-icon">
-                        <path fill="currentColor" d="M19.05 4.91A9.816 9.816 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91c0-2.65-1.03-5.14-2.9-7.01zm-7.01 15.24c-1.48 0-2.93-.4-4.2-1.15l-.3-.18l-3.12.82l.83-3.04l-.2-.31a8.103 8.103 0 0 1-1.24-4.38c0-4.47 3.64-8.11 8.11-8.11c2.16 0 4.2.84 5.73 2.38a8.062 8.062 0 0 1 2.38 5.73c0 4.47-3.64 8.11-8.11 8.11zm4.51-6.16c-.25-.12-1.47-.72-1.69-.8c-.23-.08-.39-.12-.56.12c-.17.25-.64.81-.78.97c-.14.17-.29.19-.54.06c-.25-.12-1.05-.39-1.99-1.23c-.74-.66-1.23-1.47-1.38-1.72c-.14-.25-.02-.38.11-.51c.11-.11.25-.29.37-.43c.12-.14.17-.23.25-.39c.08-.17.04-.31-.02-.43c-.06-.12-.56-1.35-.77-1.85c-.2-.5-.4-.43-.56-.43c-.14 0-.31-.02-.47-.02c-.17 0-.43.06-.66.31c-.22.25-.86.85-.86 2.07c0 1.22.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74c.59.26 1.05.41 1.41.52c.59.19 1.13.16 1.56.1c.48-.07 1.47-.6 1.67-1.18c.2-.58.2-1.07.14-1.18c-.06-.1-.21-.17-.46-.29z"/>
-                    </svg>
-                </a>
-                <a href="/admin" class="footer-admin-link">Admin Panel</a>
+            <div class="footer-links-bar">
+                <a href="/admin" class="footer-admin-link page-transition-link">Admin Panel</a>
             </div>
         </div>
     </footer>

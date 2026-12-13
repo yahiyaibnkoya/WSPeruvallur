@@ -106,6 +106,14 @@
     gap: 14px;
 }
 
+.btn-register-long {
+    width: 100%;
+    max-width: 440px;
+    padding: 15px 28px;
+    font-size: 0.98rem;
+    letter-spacing: 0.3px;
+}
+
 /* Programme Schedule Card */
 .halava-details-card {
     background-color: var(--bg-white);
@@ -228,10 +236,53 @@
     margin-bottom: 10px;
 }
 
-.calendar-btn-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+.btn-cal-full {
+    width: 100%;
+}
+
+/* Smooth Conditional Field & Form Animations */
+.conditional-field {
+    display: none !important;
+}
+
+.conditional-field.is-open {
+    display: flex !important;
+    animation: smoothSlideReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes smoothSlideReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.animate-fade-up {
+    animation: smoothSlideReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop-in {
+    animation: popInAlert 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes popInAlert {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.is-submitting {
+    opacity: 0.9;
+    cursor: wait;
 }
 
 .btn-cal {
@@ -1178,56 +1229,264 @@
 }
 
 @media (max-width: 768px) {
+    .halava-container,
+    .admin-container {
+        padding: 0 14px;
+    }
+
+    .halava-hero {
+        padding: 86px 0 36px;
+    }
+
+    .halava-hero-grid {
+        gap: 24px;
+    }
+
     .halava-brand-logo {
-        max-width: 240px;
+        max-width: 195px;
+    }
+
+    .halava-logo-wrap {
+        margin-bottom: 10px;
     }
 
     .halava-title {
-        font-size: 2.4rem;
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .halava-description {
+        font-size: 0.88rem;
+        margin-bottom: 14px;
+    }
+
+    .halava-eligibility-banner {
+        font-size: 0.78rem;
+        padding: 9px 12px;
+        margin-bottom: 18px;
+    }
+
+    .btn-register-long {
+        max-width: 100%;
+        padding: 13px 20px;
+        font-size: 0.9rem;
+    }
+
+    .halava-details-card {
+        padding: 18px 16px;
+    }
+
+    .details-card-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .detail-row {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .detail-value {
+        font-size: 0.86rem;
+    }
+
+    .countdown-section {
+        padding: 28px 0 12px;
+    }
+
+    .countdown-card {
+        padding: 22px 14px;
+    }
+
+    .countdown-header {
+        margin-bottom: 16px;
+    }
+
+    .countdown-title {
+        font-size: 1rem;
+        white-space: nowrap;
     }
 
     .countdown-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .countdown-box {
+        padding: 12px 4px;
+        border-radius: 12px;
+    }
+
+    .cd-number {
+        font-size: 1.45rem;
+    }
+
+    .cd-label {
+        font-size: 0.6rem;
+        letter-spacing: 0.5px;
+    }
+
+    .registration-section {
+        padding: 36px 0 48px;
+    }
+
+    .reg-subtitle-note {
+        font-size: 0.82rem;
+    }
+
+    .reg-form-card,
+    .reg-closed-card,
+    .reg-notice-card {
+        padding: 20px 16px;
     }
 
     .reg-form-grid,
-    .kpi-grid,
     .unit-counts-grid,
     .view-details-grid {
         grid-template-columns: 1fr;
+        gap: 14px;
     }
 
     .form-group-full {
         grid-column: span 1;
     }
 
-    .calendar-btn-row,
     .control-btn-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Admin Header single-line mobile */
+    .admin-header-actions {
+        gap: 6px;
+    }
+
+    .admin-header-actions .nav-link {
+        padding: 6px 9px;
+        font-size: 0.74rem;
+        white-space: nowrap;
+    }
+
+    .admin-header-actions .btn-sm {
+        padding: 6px 10px;
+        font-size: 0.74rem;
+        white-space: nowrap;
+    }
+
+    .admin-main {
+        padding-top: 76px;
+        padding-bottom: 36px;
+    }
+
+    .dashboard-title {
+        font-size: 1.45rem;
+    }
+
+    .topbar-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .topbar-actions .btn {
+        padding: 10px 10px;
+        font-size: 0.76rem;
+        white-space: nowrap;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .kpi-card {
+        padding: 14px;
+    }
+
+    .kpi-card.kpi-total {
+        grid-column: span 2;
+    }
+
+    .kpi-value {
+        font-size: 1.65rem;
     }
 
     .filters-grid {
         grid-template-columns: 1fr 1fr;
+        gap: 10px;
     }
 
     .filter-search {
         grid-column: span 2;
     }
 
-    .admin-header-actions .nav-link {
+    /* Mobile Card Layout for Admin Table (no horizontal overflow!) */
+    .table-responsive {
+        border: none;
+        overflow-x: visible;
+    }
+
+    .registrations-table {
+        min-width: 0;
+        display: block;
+    }
+
+    .registrations-table thead {
         display: none;
+    }
+
+    .registrations-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .registrations-table tbody tr {
+        display: block;
+        background-color: var(--bg-page);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-sm);
+        padding: 12px 14px;
+    }
+
+    .registrations-table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 0;
+        border-bottom: 1px dashed var(--border-light);
+        text-align: right;
+        font-size: 0.8rem;
+    }
+
+    .registrations-table tbody td:last-child {
+        border-bottom: none;
+        padding-top: 10px;
+        justify-content: flex-end;
+    }
+
+    .registrations-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: var(--text-muted);
+        text-align: left;
+        flex-shrink: 0;
+    }
+
+    .subpage-body .site-footer {
+        padding: 18px 14px 20px;
     }
 }
 
 @media (max-width: 480px) {
-    .reg-form-card,
-    .reg-closed-card,
-    .halava-details-card,
     .admin-login-card,
     .control-card,
     .analytics-card,
     .filters-card {
-        padding: 20px;
+        padding: 16px;
     }
 
     .filters-grid {
@@ -1239,6 +1498,29 @@
     }
 
     .status-radio-group {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .status-pill {
+        padding: 11px 10px;
+        font-size: 0.84rem;
+    }
+
+    .control-btn-row {
         grid-template-columns: 1fr;
+    }
+
+    .topbar-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-body {
+        padding: 16px;
+    }
+
+    .modal-header,
+    .modal-footer {
+        padding: 14px 16px;
     }
 }

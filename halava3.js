@@ -1,5 +1,6 @@
 /**
- * Halava 3.0 – Registration, Countdown (Asia/Kolkata), Calendar Integration & Validation
+ * Halava 3.0 – Registration, Countdown (Asia/Kolkata), Google Calendar,
+ * Smooth Page Transitions, Conditional Field Animations & Strict Validation
  */
 
 const HALAVA_TARGET_ISO_IST = '2026-12-27T09:00:00+05:30';
@@ -8,7 +9,6 @@ const HALAVA_EVENT = {
     startUtc: '20261227T033000Z',
     endUtc: '20261227T073000Z',
     location: 'Masjid Al Hikma, Parambil Peedika',
-    mapsUrl: 'https://maps.app.goo.gl/NCEM7csmMeJnu4S86',
     description:
         'Halava 3.0 – Members Gathering & Zonal Council of Wisdom Students Peruvallur Zone.\n' +
         'Exclusively for Wisdom Students Peruvallur Zone members.\n' +
@@ -19,6 +19,7 @@ const HALAVA_EVENT = {
 let isSubmitting = false;
 
 document.addEventListener('DOMContentLoaded', () => {
+    initPageTransitions();
     initMobileMenu();
     initStickyHeader();
     initCountdown();
@@ -26,6 +27,26 @@ document.addEventListener('DOMContentLoaded', () => {
     initRegistrationForm();
     loadRegistrationStatus();
 });
+
+window.addEventListener('pageshow', () => {
+    document.body.classList.remove('page-exiting');
+});
+
+function initPageTransitions() {
+    document.querySelectorAll('a.page-transition-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || link.target === '_blank') return;
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+            e.preventDefault();
+            document.body.classList.add('page-exiting');
+            setTimeout(() => {
+                window.location.href = href;
+            }, 220);
+        });
+    });
+}
 
 function initMobileMenu() {
     const btn = document.getElementById('mobile-menu-btn');
@@ -62,7 +83,7 @@ function initStickyHeader() {
 }
 
 /**
- * Live Countdown Timer accurately anchored to 27 Dec 2026, 09:00 AM IST (Asia/Kolkata)
+ * Live Countdown Timer anchored to 27 Dec 2026, 09:00 AM IST (Asia/Kolkata)
  */
 function initCountdown() {
     const daysEl = document.getElementById('cd-days');
@@ -76,13 +97,10 @@ function initCountdown() {
 
     const targetEpochMs = Date.parse(HALAVA_TARGET_ISO_IST);
     let intervalId = null;
-
     const pad = (n) => String(n).padStart(2, '0');
 
     const tick = () => {
-        // Compute current time via Asia/Kolkata reference check & UTC epoch difference
-        const nowEpochMs = Date.now();
-        const diffMs = targetEpochMs - nowEpochMs;
+        const diffMs = targetEpochMs - Date.now();
 
         if (diffMs <= 0) {
             daysEl.textContent = '00';
@@ -112,68 +130,21 @@ function initCountdown() {
 }
 
 /**
- * Google Calendar & Downloadable .ics Calendar Integration
+ * Google Calendar Integration
  */
 function initCalendarLinks() {
     const googleBtn = document.getElementById('googleCalendarBtn');
-    const icsBtn = document.getElementById('downloadIcsBtn');
+    if (!googleBtn) return;
 
-    if (googleBtn) {
-        const params = new URLSearchParams({
-            action: 'TEMPLATE',
-            text: HALAVA_EVENT.title,
-            dates: `${HALAVA_EVENT.startUtc}/${HALAVA_EVENT.endUtc}`,
-            location: HALAVA_EVENT.location,
-            details: HALAVA_EVENT.description,
-            ctz: 'Asia/Kolkata'
-        });
-        googleBtn.href = `https://calendar.google.com/calendar/render?${params.toString()}`;
-    }
-
-    if (icsBtn) {
-        icsBtn.addEventListener('click', downloadIcsFile);
-    }
-}
-
-function escapeIcsText(str) {
-    return String(str)
-        .replace(/\\/g, '\\\\')
-        .replace(/\n/g, '\\n')
-        .replace(/,/g, '\\,')
-        .replace(/;/g, '\\;');
-}
-
-function downloadIcsFile() {
-    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
-    const icsLines = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Wisdom Students Peruvallur Zone//Halava 3.0//EN',
-        'CALSCALE:GREGORIAN',
-        'METHOD:PUBLISH',
-        'BEGIN:VEVENT',
-        `UID:halava-3.0-peruvallur-20261227@wsperuvallur`,
-        `DTSTAMP:${stamp}`,
-        `DTSTART:${HALAVA_EVENT.startUtc}`,
-        `DTEND:${HALAVA_EVENT.endUtc}`,
-        `SUMMARY:${escapeIcsText(HALAVA_EVENT.title)}`,
-        `LOCATION:${escapeIcsText(HALAVA_EVENT.location)}`,
-        `DESCRIPTION:${escapeIcsText(HALAVA_EVENT.description)}`,
-        `URL:${HALAVA_EVENT.mapsUrl}`,
-        'STATUS:CONFIRMED',
-        'END:VEVENT',
-        'END:VCALENDAR'
-    ];
-
-    const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'halava-3.0-peruvallur-zone.ics';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: HALAVA_EVENT.title,
+        dates: `${HALAVA_EVENT.startUtc}/${HALAVA_EVENT.endUtc}`,
+        location: HALAVA_EVENT.location,
+        details: HALAVA_EVENT.description,
+        ctz: 'Asia/Kolkata'
+    });
+    googleBtn.href = `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
 /**
@@ -196,7 +167,10 @@ async function loadRegistrationStatus() {
             setFormDisabled(true);
         } else {
             if (closedCard) closedCard.style.display = 'none';
-            if (formWrapper) formWrapper.style.display = 'block';
+            if (formWrapper) {
+                formWrapper.style.display = 'block';
+                formWrapper.classList.add('animate-fade-up');
+            }
             setFormDisabled(false);
         }
     } catch {
@@ -215,7 +189,7 @@ function setFormDisabled(disabled) {
 }
 
 /**
- * Registration Form Setup, Conditional Fields, Validation & Submission
+ * Registration Form Setup, Strict Numeric Age Warning, Smooth Conditional Fields & Submit
  */
 function initRegistrationForm() {
     const form = document.getElementById('halavaRegistrationForm');
@@ -225,24 +199,35 @@ function initRegistrationForm() {
 
     if (!form) return;
 
-    // Enforce digits-only on Age input
     if (ageInput) {
-        ageInput.addEventListener('input', () => {
-            const cleaned = ageInput.value.replace(/\D+/g, '');
-            if (ageInput.value !== cleaned) {
-                ageInput.value = cleaned;
+        // Block non-numeric key presses & show warning
+        ageInput.addEventListener('keydown', (e) => {
+            const allowedControlKeys = [
+                'Backspace', 'Delete', 'Tab', 'Escape', 'Enter',
+                'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'
+            ];
+            if (e.ctrlKey || e.metaKey || allowedControlKeys.includes(e.key)) {
+                return;
             }
-            clearFieldError('age');
+            if (!/^[0-9]$/.test(e.key)) {
+                e.preventDefault();
+                setFieldError('age', 'Please type numbers only (0–9).');
+            }
         });
 
-        ageInput.addEventListener('keypress', (e) => {
-            if (!/[0-9]/.test(e.key)) {
-                e.preventDefault();
+        // Strip any non-numeric characters (e.g. mobile soft keyboard or paste) & warn
+        ageInput.addEventListener('input', () => {
+            const raw = ageInput.value;
+            const cleaned = raw.replace(/\D+/g, '');
+            if (raw !== cleaned) {
+                ageInput.value = cleaned;
+                setFieldError('age', 'Please type numbers only (0–9).');
+            } else if (cleaned.length > 0) {
+                clearFieldError('age');
             }
         });
     }
 
-    // Status conditional fields
     statusRadios.forEach((radio) => {
         radio.addEventListener('change', () => {
             updateConditionalFields();
@@ -257,8 +242,8 @@ function initRegistrationForm() {
         });
     }
 
-    // Clear individual field errors on input/change
     form.querySelectorAll('input, select').forEach((el) => {
+        if (el.id === 'age') return;
         const eventName = el.tagName === 'SELECT' ? 'change' : 'input';
         el.addEventListener(eventName, () => {
             if (el.name) clearFieldError(el.name);
@@ -266,6 +251,12 @@ function initRegistrationForm() {
     });
 
     form.addEventListener('submit', handleRegistrationSubmit);
+}
+
+function toggleAnimatedField(el, shouldOpen) {
+    if (!el) return;
+    el.classList.toggle('is-open', shouldOpen);
+    el.setAttribute('aria-hidden', String(!shouldOpen));
 }
 
 function updateConditionalFields() {
@@ -278,30 +269,30 @@ function updateConditionalFields() {
     const professionInput = document.getElementById('profession');
 
     if (selectedStatus === 'Studying') {
-        classGroup.style.display = 'flex';
-        professionGroup.style.display = 'none';
+        toggleAnimatedField(classGroup, true);
+        toggleAnimatedField(professionGroup, false);
         if (professionInput) professionInput.value = '';
         clearFieldError('profession');
 
         if (classSelect?.value === 'Other') {
-            otherClassGroup.style.display = 'flex';
+            toggleAnimatedField(otherClassGroup, true);
         } else {
-            otherClassGroup.style.display = 'none';
+            toggleAnimatedField(otherClassGroup, false);
             if (otherClassInput) otherClassInput.value = '';
             clearFieldError('otherClass');
         }
     } else if (selectedStatus === 'Working') {
-        classGroup.style.display = 'none';
-        otherClassGroup.style.display = 'none';
-        professionGroup.style.display = 'flex';
+        toggleAnimatedField(classGroup, false);
+        toggleAnimatedField(otherClassGroup, false);
+        toggleAnimatedField(professionGroup, true);
         if (classSelect) classSelect.value = '';
         if (otherClassInput) otherClassInput.value = '';
         clearFieldError('studentClass');
         clearFieldError('otherClass');
     } else {
-        classGroup.style.display = 'none';
-        otherClassGroup.style.display = 'none';
-        professionGroup.style.display = 'none';
+        toggleAnimatedField(classGroup, false);
+        toggleAnimatedField(otherClassGroup, false);
+        toggleAnimatedField(professionGroup, false);
     }
 }
 
@@ -337,8 +328,8 @@ function validateFormClient(payload) {
         errors.fullName = 'Full Name is required (at least 2 characters).';
     }
 
-    if (!/^\d+$/.test(payload.age)) {
-        errors.age = 'Age must contain numbers only.';
+    if (!payload.age || !/^\d+$/.test(payload.age)) {
+        errors.age = 'Please type numbers only (0–9).';
     } else {
         const ageNum = parseInt(payload.age, 10);
         if (ageNum < 5 || ageNum > 99) {
@@ -372,7 +363,7 @@ function validateFormClient(payload) {
     }
 
     if (!payload.parentName || payload.parentName.length < 2) {
-        errors.parentName = "Parent Name is required (at least 2 characters).";
+        errors.parentName = 'Parent Name is required (at least 2 characters).';
     }
 
     return errors;
@@ -384,7 +375,10 @@ async function handleRegistrationSubmit(event) {
 
     clearAllErrors();
     const successAlert = document.getElementById('regSuccessAlert');
-    if (successAlert) successAlert.style.display = 'none';
+    if (successAlert) {
+        successAlert.style.display = 'none';
+        successAlert.classList.remove('animate-pop-in');
+    }
 
     const payload = {
         fullName: document.getElementById('fullName').value.trim(),
@@ -429,7 +423,6 @@ async function handleRegistrationSubmit(event) {
             return;
         }
 
-        // Success
         const form = document.getElementById('halavaRegistrationForm');
         form.reset();
         updateConditionalFields();
@@ -443,6 +436,7 @@ async function handleRegistrationSubmit(event) {
         }
         if (successAlert) {
             successAlert.style.display = 'flex';
+            successAlert.classList.add('animate-pop-in');
             successAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
     } catch {
@@ -457,6 +451,7 @@ function setSubmitLoading(loading) {
     const btn = document.getElementById('submitRegBtn');
     if (!btn) return;
     btn.disabled = loading;
+    btn.classList.toggle('is-submitting', loading);
     const labelEl = btn.querySelector('.btn-label');
     const loadingEl = btn.querySelector('.btn-loading');
     if (labelEl) labelEl.style.display = loading ? 'none' : 'inline';
@@ -469,6 +464,7 @@ function showGlobalError(message) {
     if (textEl) textEl.textContent = message;
     if (alertBox) {
         alertBox.style.display = 'flex';
+        alertBox.classList.add('animate-pop-in');
         alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 }
