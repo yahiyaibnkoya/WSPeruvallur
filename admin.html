@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel – Halava 3.0 | Peruvallur Zone</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body class="subpage-body admin-body">
+
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+        <div class="header-container">
+            <a href="/" class="logo-area">
+                <img src="WS Logo.png.png" alt="Wisdom Students Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <span class="logo-fallback" style="display:none;" aria-hidden="true">WS</span>
+                <div class="logo-text">
+                    <span class="logo-title">PERUVALLUR ZONE</span>
+                </div>
+            </a>
+
+            <div class="admin-header-actions">
+                <a href="/halava3.0" class="nav-link">Halava 3.0 Page</a>
+                <a href="/" class="nav-link">Website Home</a>
+                <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm" style="display:none;">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <!-- Login View -->
+        <section id="loginView" class="admin-login-section" style="display:none;">
+            <div class="admin-login-card">
+                <span class="section-subtitle">Admin Access</span>
+                <h1>Halava 3.0 Admin Panel</h1>
+                <p class="login-desc">Sign in with your authorised zonal admin mobile number and PIN.</p>
+
+                <div id="loginErrorAlert" class="reg-alert reg-alert-error" style="display:none;" role="alert">
+                    <span id="loginErrorText">Invalid credentials.</span>
+                </div>
+
+                <form id="adminLoginForm" novalidate>
+                    <div class="form-group">
+                        <label for="adminMobile">Mobile Number <span class="req-star">*</span></label>
+                        <input type="tel" id="adminMobile" name="mobile" required placeholder="Enter admin mobile number" autocomplete="username">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminPin">PIN <span class="req-star">*</span></label>
+                        <input type="password" id="adminPin" name="pin" inputmode="numeric" required placeholder="Enter admin PIN" autocomplete="current-password">
+                    </div>
+
+                    <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">
+                        <span class="btn-label">Sign In</span>
+                        <span class="btn-loading" style="display:none;">
+                            <span class="spinner-inline spinner-white" aria-hidden="true"></span>
+                            Verifying...
+                        </span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Auth Loading View -->
+        <section id="authCheckingView" class="admin-login-section">
+            <div class="reg-notice-card">
+                <span class="spinner-inline" aria-hidden="true"></span>
+                <span>Checking admin session...</span>
+            </div>
+        </section>
+
+        <!-- Authenticated Dashboard View -->
+        <section id="dashboardView" class="admin-dashboard" style="display:none;">
+            <div class="admin-container">
+                <!-- Top Control Bar -->
+                <div class="dashboard-topbar">
+                    <div>
+                        <span class="hero-pill">Halava 3.0 – Zonal Council</span>
+                        <h1 class="dashboard-title">Registrations Dashboard</h1>
+                        <p class="sync-meta-line">
+                            <span id="lastSyncedText">Not synced yet</span>
+                        </p>
+                    </div>
+
+                    <div class="topbar-actions">
+                        <button type="button" id="syncNowBtn" class="btn btn-secondary">
+                            <svg viewBox="0 0 24 24" class="btn-icon-left"><path fill="currentColor" d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+                            Sync with Google Sheet
+                        </button>
+                        <button type="button" id="openAddModalBtn" class="btn btn-primary">
+                            + Add Registration
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Setup / Global Error Banner -->
+                <div id="dashboardAlert" class="reg-alert reg-alert-error" style="display:none;" role="alert">
+                    <span id="dashboardAlertText"></span>
+                </div>
+                <div id="dashboardToast" class="reg-alert reg-alert-success" style="display:none;" role="status">
+                    <span id="dashboardToastText"></span>
+                </div>
+
+                <!-- Registration Status Control + Stats -->
+                <div class="dashboard-top-grid">
+                    <!-- Registration Control Card -->
+                    <div class="control-card">
+                        <div class="control-card-head">
+                            <div>
+                                <span class="control-label">Registration Control</span>
+                                <h2 id="regStatusHeading">Status: Checking...</h2>
+                            </div>
+                            <span id="regStatusBadge" class="status-badge status-open">OPEN</span>
+                        </div>
+                        <p class="control-help">
+                            Switching to CLOSED disables the public <code>/halava3.0</code> form and rejects new backend submissions immediately.
+                        </p>
+                        <div class="control-btn-row">
+                            <button type="button" id="setOpenBtn" class="btn-status-switch active-open">Registration OPEN</button>
+                            <button type="button" id="setClosedBtn" class="btn-status-switch">Registration CLOSED</button>
+                        </div>
+                    </div>
+
+                    <!-- Summary KPI Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card kpi-total">
+                            <span class="kpi-label">Total Registrations</span>
+                            <strong id="statTotal" class="kpi-value">0</strong>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Studying</span>
+                            <strong id="statStudying" class="kpi-value">0</strong>
+                            <span id="statStudyingPct" class="kpi-sub">0% of total</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Working</span>
+                            <strong id="statWorking" class="kpi-value">0</strong>
+                            <span id="statWorkingPct" class="kpi-sub">0% of total</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unit Counts + Latest Registrations -->
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Unit-wise Registrations</h3>
+                        <div id="unitCountsGrid" class="unit-counts-grid"></div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Latest Registrations</h3>
+                        <div id="latestRegistrationsList" class="latest-list"></div>
+                    </div>
+                </div>
+
+                <!-- Search & Filters -->
+                <div class="filters-card">
+                    <div class="filters-header">
+                        <h3>Registrations Directory</h3>
+                        <button type="button" id="clearFiltersBtn" class="btn-link-clear">Clear All Filters</button>
+                    </div>
+
+                    <div class="filters-grid">
+                        <div class="filter-field filter-search">
+                            <label for="searchInput">Search</label>
+                            <input type="search" id="searchInput" placeholder="Search Full Name, Phone, Parent Name, or Reg ID...">
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="filterUnit">Unit</label>
+                            <select id="filterUnit">
+                                <option value="">All Units</option>
+                                <option value="Parambil Peedika">Parambil Peedika</option>
+                                <option value="Velimukku">Velimukku</option>
+                                <option value="Kadappadi">Kadappadi</option>
+                                <option value="Mathamkulam">Mathamkulam</option>
+                                <option value="Super Bazar">Super Bazar</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="filterAge">Age</label>
+                            <input type="text" id="filterAge" inputmode="numeric" maxlength="2" placeholder="Any age">
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="filterStatus">Status</label>
+                            <select id="filterStatus">
+                                <option value="">All Statuses</option>
+                                <option value="Studying">Studying</option>
+                                <option value="Working">Working</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="filterClass">Class</label>
+                            <select id="filterClass">
+                                <option value="">All Classes</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="+1">+1</option>
+                                <option value="+2">+2</option>
+                                <option value="Degree">Degree</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="filterDate">Registration Date</label>
+                            <input type="date" id="filterDate">
+                        </div>
+                    </div>
+
+                    <div class="results-count-bar">
+                        Showing <strong id="filteredCount">0</strong> of <strong id="totalCountMirror">0</strong> registrations
+                    </div>
+
+                    <!-- Responsive Table -->
+                    <div class="table-responsive">
+                        <table class="registrations-table">
+                            <thead>
+                                <tr>
+                                    <th>Sl. No.</th>
+                                    <th>Registration ID</th>
+                                    <th>Full Name</th>
+                                    <th>Age</th>
+                                    <th>Status</th>
+                                    <th>Class / Profession</th>
+                                    <th>Unit</th>
+                                    <th>Phone Number</th>
+                                    <th>Parent Name</th>
+                                    <th>Registration Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="registrationsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="emptyTableState" class="empty-table-state" style="display:none;">
+                        No registrations match the current search or filters.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- View Details Modal -->
+    <div id="viewModal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="viewModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="viewModalTitle">Registration Details</h3>
+                <button type="button" class="modal-close" data-close-modal="viewModal" aria-label="Close">&times;</button>
+            </div>
+            <div id="viewModalBody" class="modal-body view-details-grid"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-close-modal="viewModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add / Edit Registration Modal -->
+    <div id="formModal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+        <div class="modal-card modal-card-lg">
+            <div class="modal-header">
+                <h3 id="formModalTitle">Add Registration</h3>
+                <button type="button" class="modal-close" data-close-modal="formModal" aria-label="Close">&times;</button>
+            </div>
+            <form id="adminRecordForm" novalidate>
+                <div class="modal-body">
+                    <div id="modalFormError" class="reg-alert reg-alert-error" style="display:none;" role="alert">
+                        <span id="modalFormErrorText"></span>
+                    </div>
+
+                    <input type="hidden" id="editRegId">
+                    <input type="hidden" id="editVersion">
+
+                    <div class="reg-form-grid">
+                        <div class="form-group">
+                            <label for="mFullName">Full Name <span class="req-star">*</span></label>
+                            <input type="text" id="mFullName" required maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="mAge">Age <span class="req-star">*</span></label>
+                            <input type="text" id="mAge" inputmode="numeric" maxlength="2" required>
+                        </div>
+
+                        <div class="form-group form-group-full">
+                            <label>Status <span class="req-star">*</span></label>
+                            <div class="status-radio-group">
+                                <label class="status-option">
+                                    <input type="radio" name="mStatus" value="Studying" id="mStatusStudying">
+                                    <span class="status-pill">Studying</span>
+                                </label>
+                                <label class="status-option">
+                                    <input type="radio" name="mStatus" value="Working" id="mStatusWorking">
+                                    <span class="status-pill">Working</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="mClassGroup" style="display:none;">
+                            <label for="mStudentClass">Class <span class="req-star">*</span></label>
+                            <select id="mStudentClass">
+                                <option value="">Select Class</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="+1">+1</option>
+                                <option value="+2">+2</option>
+                                <option value="Degree">Degree</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="mOtherClassGroup" style="display:none;">
+                            <label for="mOtherClass">Specify Class / Course <span class="req-star">*</span></label>
+                            <input type="text" id="mOtherClass" maxlength="100">
+                        </div>
+
+                        <div class="form-group form-group-full" id="mProfessionGroup" style="display:none;">
+                            <label for="mProfession">Profession <span class="req-star">*</span></label>
+                            <input type="text" id="mProfession" maxlength="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mUnit">Unit <span class="req-star">*</span></label>
+                            <select id="mUnit" required>
+                                <option value="">Select Unit</option>
+                                <option value="Parambil Peedika">Parambil Peedika</option>
+                                <option value="Velimukku">Velimukku</option>
+                                <option value="Kadappadi">Kadappadi</option>
+                                <option value="Mathamkulam">Mathamkulam</option>
+                                <option value="Super Bazar">Super Bazar</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mPhoneNumber">Phone Number <span class="req-star">*</span></label>
+                            <input type="tel" id="mPhoneNumber" required maxlength="25">
+                        </div>
+
+                        <div class="form-group form-group-full">
+                            <label for="mParentName">Parent Name <span class="req-star">*</span></label>
+                            <input type="text" id="mParentName" required maxlength="100">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-modal="formModal">Cancel</button>
+                    <button type="submit" id="saveRecordBtn" class="btn btn-primary">Save Registration</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="modal-card modal-card-sm">
+            <div class="modal-header">
+                <h3 id="deleteModalTitle">Confirm Deletion</h3>
+                <button type="button" class="modal-close" data-close-modal="deleteModal" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="deleteConfirmMessage">Are you sure you want to delete this registration? This will also remove the record from Google Sheets.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-close-modal="deleteModal">Cancel</button>
+                <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Delete Registration</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
