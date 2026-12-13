@@ -43,6 +43,18 @@
     align-items: center;
 }
 
+.halava-logo-wrap {
+    margin-bottom: 18px;
+}
+
+.halava-brand-logo {
+    width: 100%;
+    max-width: 310px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(180, 145, 20, 0.14));
+}
+
 .halava-title {
     font-size: 3.3rem;
     font-weight: 900;
@@ -1166,6 +1178,10 @@
 }
 
 @media (max-width: 768px) {
+    .halava-brand-logo {
+        max-width: 240px;
+    }
+
     .halava-title {
         font-size: 2.4rem;
     }

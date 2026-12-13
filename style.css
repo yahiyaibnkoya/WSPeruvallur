@@ -1522,6 +1522,19 @@ a.value:hover {
     box-shadow: var(--shadow-sm);
 }
 
+.halava-home-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.halava-home-logo {
+    width: 112px;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
 .halava-home-info {
     display: flex;
     flex-direction: column;
@@ -1572,6 +1585,16 @@ a.value:hover {
         flex-direction: column;
         align-items: stretch;
         text-align: left;
+    }
+
+    .halava-home-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .halava-home-logo {
+        width: 120px;
     }
 
     .halava-home-btn {
